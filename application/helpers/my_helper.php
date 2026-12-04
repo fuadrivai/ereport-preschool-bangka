@@ -136,6 +136,7 @@ function generate_menu($level, $is_wali = false)
 					<li><a href="' . base_url() . 'data_ekstra"><i class="pe-7s-ball"></i><p>Master Ekstra</p></a></li>
 					<li><a href="' . base_url() . 'backup_db"><i class="pe-7s-server"></i><p>Backup Data</p></a></li>
 					<li><a href="' . base_url() . 'tahun"><i class="pe-7s-date"></i><p>Set Tahun Aktif</p></a></li>
+					<li><a href="' . base_url() . 'stakeholder_survey"><i class="pe-7s-note2"></i><p>Stakeholder Survey</p></a></li>
 					<li><a href="' . base_url() . 'set_kelas"><i class="pe-7s-add-user"></i><p>Set Kelas</p></a></li>
 					<li><a href="' . base_url() . 'set_mapel"><i class="pe-7s-display2"></i><p>Set Mapel</p></a></li>
 					<li><a href="' . base_url() . 'set_walikelas"><i class="pe-7s-portfolio"></i><p>Set Wali Kelas</p></a></li>

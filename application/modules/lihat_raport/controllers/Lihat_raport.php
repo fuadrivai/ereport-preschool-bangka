@@ -478,6 +478,48 @@ class Lihat_raport extends CI_Controller {
                                                     INNER JOIN m_kelas b ON b.id = a.id_kelas
                                                     WHERE a.id_siswa = ".$this->d['admkonid']."")->result_array();
         $this->d['tahun'] = $this->db->query("SELECT * FROM tahun")->result_array();
+        $this->d['surveys_by_year'] = array();
+
+        $student_id = (int) $this->session->userdata($this->sespre . 'konid');
+        if (
+            $student_id > 0
+            && $this->session->userdata($this->sespre . 'valid') === true
+            && $this->session->userdata($this->sespre . 'level') === 'siswa'
+            && $this->db->table_exists('stakeholder_surveys')
+        ) {
+            $this->load->model('stakeholder_survey/Stakeholder_survey_model', 'survey');
+            $active_surveys = $this->db
+                ->select('s.*, t.tahun')
+                ->from('stakeholder_surveys s')
+                ->join('tahun t', 't.id = s.tahun_id')
+                ->where('s.is_active', 'Y')
+                ->order_by('s.start_date', 'ASC')
+                ->get()
+                ->result_array();
+
+            foreach ($active_surveys as $survey) {
+                if (!$this->survey->is_open($survey)) {
+                    continue;
+                }
+
+                $class_id = $this->survey->get_student_class_id($student_id, $survey['tahun']);
+                if (
+                    empty($this->survey->get_applicable_questions($survey['id'], $class_id))
+                ) {
+                    continue;
+                }
+
+                $completed = $this->survey->is_completed($survey['id'], $student_id);
+                $this->d['surveys_by_year'][(int) $survey['tahun_id']][] = array(
+                    'id' => (int) $survey['id'],
+                    'report_type' => $survey['report_type'],
+                    'title' => $survey['title'],
+                    'is_mandatory' => $survey['is_mandatory'],
+                    'completed' => $completed,
+                    'url' => base_url('stakeholder_survey/form/' . (int) $survey['id'] . '/' . $survey['report_type'] . '/' . $student_id)
+                );
+            }
+        }
         
     	$this->d['p'] = "list";
         $this->load->view("template_utama", $this->d);
