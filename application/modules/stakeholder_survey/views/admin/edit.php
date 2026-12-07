@@ -114,6 +114,9 @@
           </td>
           <td>
             <?= $question['question_type'] === 'RATING_MATRIX' ? 'RATING MATRIX' : htmlspecialchars($question['question_type']); ?>
+            <?php if ($question['question_type'] === 'RADIO' && !empty($question['comment_prompt'])): ?>
+              + Reason<?= !empty($question['comment_required']) && $question['comment_required'] === 'Y' ? ' (required)' : ''; ?>
+            <?php endif; ?>
             <?php if ($question['question_type'] === 'RATING'): ?>
               (1-<?= count($options[$question['id']]); ?>)
             <?php elseif ($question['question_type'] === 'RATING_MATRIX'): ?>
@@ -350,6 +353,15 @@
               <small class="help-block">The comment is optional for respondents.</small>
             </div>
           </div>
+          <div class="form-group" id="radio_comment_prompt">
+            <label class="col-sm-3">Reason prompt</label>
+            <div class="col-sm-9">
+              <textarea name="comment_prompt" id="radio_comment_prompt_text" class="form-control" placeholder="Reason prompt in English"></textarea>
+              <textarea name="comment_prompt_indonesian" id="radio_comment_prompt_indonesian" class="form-control" style="margin-top:6px;" placeholder="Pertanyaan alasan dalam Bahasa Indonesia"></textarea>
+              <label style="margin-top:8px;"><input type="checkbox" name="comment_required" value="Y">
+                Require a reason</label>
+            </div>
+          </div>
           <div class="form-group"><label class="col-sm-3">Target Classes</label>
             <div class="col-sm-9"><label><input type="checkbox" name="target_all" id="target_all" value="Y"> All
                 Classes</label>
@@ -513,14 +525,18 @@
     $('#rating_labels').toggle(type === 'RATING' || isRatingMatrix);
     $('#rating_scale_field').toggle(type === 'RATING');
     $('#matrix_items').toggle(isRatingMatrix);
-    $('#essay_limit').toggle(type === 'ESSAY' || isRatingMatrix);
-    $('#essay_limit_label').text(isRatingMatrix ? 'Max Comment Characters' : 'Max Characters');
+    var hasRadioReason = type === 'RADIO' && $.trim($('#radio_comment_prompt_text').val()) !== '';
+    $('#essay_limit').toggle(type === 'ESSAY' || isRatingMatrix || hasRadioReason);
+    $('#essay_limit_label').text(isRatingMatrix || hasRadioReason ? 'Max Comment Characters' : 'Max Characters');
     $('#checkbox_limits').toggle(type === 'CHECKBOX');
     $('#checkbox_ranked').toggle(type === 'CHECKBOX');
     if (type !== 'CHECKBOX') {
       $('#is_ranked').prop('checked', false);
     }
     $('#matrix_comment_prompt').toggle(isRatingMatrix);
+    $('#radio_comment_prompt').toggle(type === 'RADIO');
+    $('#matrix_comment_prompt :input').prop('disabled', !isRatingMatrix);
+    $('#radio_comment_prompt :input').prop('disabled', type !== 'RADIO');
   }
 
   function updateRatingLabelFields(labels, labelsIndonesian) {
@@ -554,6 +570,9 @@
     $('#question_text_indonesian').val(question.question_indonesian || '');
     $('#comment_prompt').val(question.comment_prompt || '');
     $('#comment_prompt_indonesian').val(question.comment_prompt_indonesian || '');
+    $('#radio_comment_prompt_text').val(question.comment_prompt || '');
+    $('#radio_comment_prompt_indonesian').val(question.comment_prompt_indonesian || '');
+    $('input[name="comment_required"]').prop('checked', question.comment_required === 'Y');
     $('#question_type').val(question.question_type);
     $('#sort_order').val(question.sort_order);
     $('input[name="is_required"]').prop('checked', question.is_required === 'Y');
@@ -611,6 +630,7 @@
   $(function () {
     $('#question_modal').appendTo('body');
     $('#question_type').on('change', updateQuestionTypeFields);
+    $('#radio_comment_prompt_text').on('input', updateQuestionTypeFields);
     $('#rating_scale').on('change', function () {
       updateRatingLabelFields();
     });

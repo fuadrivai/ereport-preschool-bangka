@@ -6,6 +6,7 @@ $year_start = substr($tahun['tahun'], 0, 4);
 $semester = substr($tahun['tahun'], -1);
 $academic_year = $year_start . '/' . ((int) $year_start + 1);
 $old_answers = is_array($old_answers) ? $old_answers : array();
+$old_comment_answers = is_array($old_comment_answers) ? $old_comment_answers : array();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -815,6 +816,7 @@ $old_answers = is_array($old_answers) ? $old_answers : array();
         <fieldset
           class="question-card <?= $question['question_type'] === 'CHECKBOX' ? 'checkbox-question' : ''; ?> <?= $question['question_type'] === 'RATING_MATRIX' ? 'matrix-question' : ''; ?>"
           data-question
+          <?= $question['question_type'] === 'RADIO' && !empty($question['comment_prompt']) ? 'data-radio-reason-question' : ''; ?>
           <?= $question['question_type'] === 'RATING_MATRIX' ? 'data-matrix-required="' . $question['is_required'] . '"' : ''; ?>>
           <legend class="question-title">
             <span>
@@ -1034,6 +1036,31 @@ $old_answers = is_array($old_answers) ? $old_answers : array();
             </label>
             <?php endforeach; ?>
           </div>
+          <?php if (!empty($question['comment_prompt'])): ?>
+          <?php $reason = isset($old_comment_answers[$question['id']]) ? $old_comment_answers[$question['id']] : ''; ?>
+          <div class="matrix-comment">
+            <label for="q<?= (int) $question['id']; ?>-reason">
+              <?= $escape($question['comment_prompt']); ?>
+              <?php if (!empty($question['comment_prompt_indonesian'])): ?>
+              <small class="indonesian-copy"><?= $escape($question['comment_prompt_indonesian']); ?></small>
+              <?php endif; ?>
+              <?php if (!empty($question['comment_required']) && $question['comment_required'] === 'Y'): ?>
+              <span class="required" aria-label="required">*</span>
+              <?php else: ?>
+              <small class="optional">Optional</small>
+              <?php endif; ?>
+            </label>
+            <textarea id="q<?= (int) $question['id']; ?>-reason" name="comment_answers[<?= (int) $question['id']; ?>]" rows="4"
+              data-radio-reason data-comment-required="<?= !empty($question['comment_required']) && $question['comment_required'] === 'Y' ? 'Y' : 'N'; ?>"
+              placeholder="Share your reason here..."
+              <?= !empty($question['max_length']) ? 'maxlength="' . (int) $question['max_length'] . '"' : ''; ?>
+              ><?= $escape($reason); ?></textarea>
+            <?php if (!empty($question['max_length'])): ?>
+            <div class="character-count"><span data-character-count>0</span> / <?= (int) $question['max_length']; ?>
+              characters</div>
+            <?php endif; ?>
+          </div>
+          <?php endif; ?>
 
           <?php else: ?>
           <?php $answer = isset($old_answers[$question['id']]) ? $old_answers[$question['id']] : ''; ?>
@@ -1081,6 +1108,10 @@ $old_answers = is_array($old_answers) ? $old_answers : array();
           }
 
           var selected = question.querySelector('input[type="radio"]:checked');
+          if (question.hasAttribute('data-radio-reason-question')) {
+            if (selected) answered++;
+            return;
+          }
           var checked = question.querySelector('input[type="checkbox"]:checked');
           var rankedSelects = question.querySelectorAll('select[data-ranked-select]');
           var rankedAnswered = false;
@@ -1146,6 +1177,19 @@ $old_answers = is_array($old_answers) ? $old_answers : array();
           updateCheckboxGroup(group, true);
           updateProgress();
         });
+      });
+
+      document.querySelectorAll('textarea[data-radio-reason]').forEach(function (textarea) {
+        var question = textarea.closest('.question-card');
+        var required = textarea.getAttribute('data-comment-required') === 'Y';
+        var radios = question.querySelectorAll('input[type="radio"]');
+        function updateReasonRequirement() {
+          textarea.required = required && !!question.querySelector('input[type="radio"]:checked');
+        }
+        radios.forEach(function (radio) {
+          radio.addEventListener('change', updateReasonRequirement);
+        });
+        updateReasonRequirement();
       });
 
       document.getElementById('survey-form').addEventListener('submit', function (event) {
