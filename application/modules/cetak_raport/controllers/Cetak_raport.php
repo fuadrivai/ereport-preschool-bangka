@@ -941,9 +941,20 @@ class Cetak_raport extends CI_Controller
                                     WHERE a.id_siswa = $id_siswa AND a.ta = '$tasm'")->row_array();
         $d['catatan'] = $q_catatan;
  // start new logic
-        // Checksum so we only regenerate if data changed
-        $payload  = ['nna' => $d['nna'],'sek' => $d['sek'],'fimo' => $d['fimo'],'kog' => $d['kog'],'bi' => $d['bi'],'as' => $d['as'],'math' => $d['math'],'q_nilai_absensi' => $d['nilai_absensi'],'ta_catatan_nna_final' => $d['ta_catatan_nna_final'], 'ta_catatan_sek_final' => $d['ta_catatan_sek_final'], 'ta_catatan_bi_final' => $d['ta_catatan_bi_final']];
-        $checksum = md5(json_encode($payload));
+        // Include all rendered data and the template so layout/data changes invalidate cached PDFs.
+        $templatePath = APPPATH . 'modules/cetak_raport/views/cetak_preschool.php';
+        $templateChecksum = hash_file('sha256', $templatePath);
+        if ($templateChecksum === false) {
+            ob_end_clean();
+            log_message('error', 'Unable to checksum report template at: ' . $templatePath);
+            return false;
+        }
+        $payload = [
+            'data' => $d,
+            'template' => $templateChecksum,
+            'test_td_in_one_page' => true,
+        ];
+        $checksum = md5(serialize($payload));
 
         $safeName  = $this->_safe($d['det_siswa']['nama'] ?? 'SISWA');
         $safeKelas = $this->_safe($d['wali_kelas']['nmkelas'] ?? 'KELAS');
@@ -979,7 +990,7 @@ class Cetak_raport extends CI_Controller
         $pdf = new Spipu\Html2Pdf\Html2Pdf('P', 'A4', 'en', true, 'UTF-8', array('7mm', '7mm', '10mm', '10mm'));
         $str = utf8_decode($html);
         $pdf->encoding = 'UTF-8';
-        $pdf->setTestTdInOnePage(false);
+        $pdf->setTestTdInOnePage(true);
         $pdf->WriteHTML($html);
 
             // Ensure cache base exists

@@ -152,8 +152,9 @@
 			<td colspan="9"><b>A. Nilai Agama dan Budi Pekerti</b></td>
 		</tr>
 	</table>
+	<?php // Html2Pdf can duplicate thead rows and overlap tables at page breaks. ?>
 	<table class="table">
-			<thead>
+			<tbody>
 				<tr>
 					<th style="padding: 15px 10px;width:200px" colspan="2">Indikator</th>
 					<th style="padding: 15px 10px;width:55px" colspan="2">Mulai Berkembang</th>
@@ -162,8 +163,6 @@
 					<th style="padding: 15px 10px;width:55px" colspan="2">Sangat Berkembang</th>
 							
 				</tr>
-			</thead>
-			<tbody>
 			    	<?php echo $nna; ?>
 				<tr>
 				    <td colspan="10" style="width:480px">Teacher’s Note:<br><br>
@@ -182,7 +181,7 @@
 		</tr>
 	</table>
 	<table class="table">
-			<thead>
+			<tbody>
 				<tr>
 					<th style="padding: 15px 10px;width:200px" colspan="2">Indikator</th>
 					<th style="padding: 15px 10px;width:55px" colspan="2">Mulai Berkembang</th>
@@ -191,8 +190,6 @@
 					<th style="padding: 15px 10px;width:55px" colspan="2">Sangat Berkembang</th>
 							
 				</tr>
-			</thead>
-			<tbody>
 			    <?php echo $bi; ?>
 				<tr>
 				    <td colspan="10" style="width:480px">Teacher’s Note:<br><br>
@@ -208,7 +205,7 @@
 		</tr>
 	</table>
 	<table class="table">
-			<thead>
+			<tbody>
 				<tr>
 					<th style="padding: 15px 10px;width:200px" colspan="2">Indikator</th>
 					<th style="padding: 15px 10px;width:55px" colspan="2">Mulai Berkembang</th>
@@ -217,8 +214,6 @@
 					<th style="padding: 15px 10px;width:55px" colspan="2">Sangat Berkembang</th>
 							
 				</tr>
-			</thead>
-			<tbody>
 			    <?php echo $as; ?>
 				<tr>
 				    <td colspan="10" style="width:480px">Teacher’s Note:<br><br>
@@ -235,7 +230,7 @@
 		</tr>
 	</table>
 	<table class="table">
-			<thead>
+			<tbody>
 				<tr>
 					<th style="padding: 15px 10px;width:200px" colspan="2">Indikator</th>
 					<th style="padding: 15px 10px;width:55px" colspan="2">Mulai Berkembang</th>
@@ -244,8 +239,6 @@
 					<th style="padding: 15px 10px;width:55px" colspan="2">Sangat Berkembang</th>
 							
 				</tr>
-			</thead>
-			<tbody>
 			    <?php echo $math; ?>
 				<tr>
 				    <td colspan="10" style="width:480px">Teacher’s Note:<br><br>
@@ -266,7 +259,7 @@
 		</tr>
 	</table>
 	<table class="table">
-			<thead>
+			<tbody>
 				<tr>
 					<th style="padding: 15px 10px;width:200px" colspan="2">Indikator</th>
 					<th style="padding: 15px 10px;width:55px" colspan="2">Mulai Berkembang</th>
@@ -275,8 +268,6 @@
 					<th style="padding: 15px 10px;width:55px" colspan="2">Sangat Berkembang</th>
 							
 				</tr>
-			</thead>
-			<tbody>
 			    <?php echo $sek; ?>
 				<tr>
 				    <td colspan="10" style="width:480px">Teacher’s Note:<br><br>
@@ -294,7 +285,7 @@
 		</tr>
 	</table>
 	<table class="table">
-			<thead>
+			<tbody>
 				<tr>
 					<th style="padding: 15px 10px;width:200px" colspan="2">Indikator</th>
 					<th style="padding: 15px 10px;width:55px" colspan="2">Mulai Berkembang</th>
@@ -303,8 +294,6 @@
 					<th style="padding: 15px 10px;width:55px" colspan="2">Sangat Berkembang</th>
 							
 				</tr>
-			</thead>
-			<tbody>
 			    <?php echo $fimo; ?>
 				<tr>
 				    <td colspan="10" style="width:480px">Teacher’s Note:<br><br>
@@ -358,7 +347,7 @@
 					$no++;
 				}
 			} else {
-				echo '<tr><td colspan="4">-</td></tr>';
+				echo '<tr><td colspan="3">-</td></tr>';
 			}
 			?>
 		</tbody>
