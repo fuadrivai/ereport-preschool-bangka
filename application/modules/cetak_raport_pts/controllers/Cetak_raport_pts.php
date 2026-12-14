@@ -2065,6 +2065,9 @@ class Cetak_raport_pts extends CI_Controller
 
     public function cetak_preschool($id_siswa, $tasm)
     {
+        $this->load->library('report_survey_gate');
+        $this->report_survey_gate->check($id_siswa, $tasm, 'MIDTERM');
+
         ob_start();
         error_reporting(E_ERROR | E_PARSE);
         $d = array();

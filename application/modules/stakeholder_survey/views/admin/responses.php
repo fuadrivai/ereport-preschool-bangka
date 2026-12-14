@@ -36,7 +36,7 @@
       processing: true,
       serverSide: true,
       ajax: {
-        url: '<?= base_url('stakeholder_survey/responses_datatable/' . (int) $survey['id']); ?>',
+        url: <?= json_encode(base_url('stakeholder_survey/responses_datatable/' . (int) $survey['id']) . ($response_filters ? '?' . http_build_query($response_filters) : ''), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>,
         type: 'POST'
       },
       language: {

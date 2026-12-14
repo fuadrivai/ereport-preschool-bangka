@@ -92,6 +92,9 @@ class Cetak_raport extends CI_Controller
 
     public function cetak($id_siswa, $tasm)
     {
+        $this->load->library('report_survey_gate');
+        $this->report_survey_gate->check($id_siswa, $tasm, 'FINAL');
+
         ob_start();
         error_reporting(E_ERROR | E_PARSE); // Report only errors and parse errors, but not warnings
         $d = array();

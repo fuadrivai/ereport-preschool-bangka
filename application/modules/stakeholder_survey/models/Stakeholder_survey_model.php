@@ -8,15 +8,16 @@ class Stakeholder_survey_model extends CI_Model
         return function_exists('mb_strlen') ? mb_strlen($value, 'UTF-8') : strlen($value);
     }
 
-    public function get_survey($tahun_id, $report_type)
+    public function get_survey($tahun_id, $report_type, $mandatory_only = true)
     {
-        return $this->db
+        $this->db
             ->where('tahun_id', (int) $tahun_id)
             ->where('report_type', $report_type)
-            ->where('is_active', 'Y')
-            ->where('is_mandatory', 'Y')
-            ->get('stakeholder_surveys')
-            ->row_array();
+            ->where('is_active', 'Y');
+        if ($mandatory_only) {
+            $this->db->where('is_mandatory', 'Y');
+        }
+        return $this->db->get('stakeholder_surveys')->row_array();
     }
 
     public function is_open($survey)
@@ -585,7 +586,7 @@ class Stakeholder_survey_model extends CI_Model
                 }
                 $comment = trim((string) $raw_comment);
                 $selected_option = is_scalar($raw_value) ? trim((string) $raw_value) : '';
-                if (!empty($question['comment_required']) && $selected_option !== '' && $comment === '') {
+                if (isset($question['comment_required']) && $question['comment_required'] === 'Y' && $selected_option !== '' && $comment === '') {
                     $errors[] = 'Please provide a reason for the selected answer.';
                     continue;
                 }

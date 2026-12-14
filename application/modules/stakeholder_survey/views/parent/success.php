@@ -28,6 +28,10 @@ $escape = function ($value) {
   <main class="card">
     <div class="check" aria-hidden="true">&check;</div>
     <h1>Survey submitted successfully</h1>
+    <?php if ($draft_key !== null): ?>
+    <p id="survey-draft-notice" role="alert" hidden></p>
+    <span id="survey-draft-completed" data-draft-key="<?= $escape($draft_key); ?>" hidden></span>
+    <?php endif; ?>
     <section class="islamic-note" aria-label="Islamic words of thanks and prayers for our school">
       <strong>Alhamdulillah — All praise is to Allah</strong>
       <p>Jazakumullahu khairan for your valuable feedback and for supporting our school.</p>
@@ -35,5 +39,8 @@ $escape = function ($value) {
     </section>
     <a class="button" href="<?= $escape($report_url); ?>">View report card</a>
   </main>
+  <?php if ($draft_key !== null): ?>
+  <script src="<?= base_url('aset/js/stakeholder-survey-draft.js'); ?>"></script>
+  <?php endif; ?>
 </body>
 </html>

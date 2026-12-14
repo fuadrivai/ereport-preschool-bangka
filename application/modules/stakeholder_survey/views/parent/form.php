@@ -808,9 +808,14 @@ $old_comment_answers = is_array($old_comment_answers) ? $old_comment_answers : a
       <div class="alert" role="alert"><?= $escape($survey_error); ?></div>
       <?php endif; ?>
 
+      <div id="survey-draft-notice" class="alert" role="status" hidden></div>
       <form id="survey-form" method="post"
+        data-draft-key="<?= $escape($draft_key); ?>"
+        data-draft-version="<?= $escape($draft_version); ?>"
+        data-server-answers="<?= $draft_server_answers ? 'Y' : 'N'; ?>"
         action="<?= base_url('stakeholder_survey/submit/' . (int) $survey['id']); ?>">
         <input type="hidden" name="report_type" value="<?= $escape($report_type); ?>">
+        <input type="hidden" name="survey_version" value="<?= $escape($draft_version); ?>">
 
         <?php foreach ($questions as $question): ?>
         <fieldset
@@ -1222,6 +1227,7 @@ $old_comment_answers = is_array($old_comment_answers) ? $old_comment_answers : a
       updateProgress();
     }());
   </script>
+  <script src="<?= base_url('aset/js/stakeholder-survey-draft.js'); ?>"></script>
 </body>
 
 </html>

@@ -1,3 +1,4 @@
+<?php $app_path = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/'); ?>
 <style type="text/css">
     .ctr {text-align: center}
     .nso {}
@@ -48,24 +49,11 @@
                                             ?>
                                             <?php if ($_th == $sk['ta']) { ?>
                                                 <?php if ($tglmid <= $today) { ?>
-                                                    <a href="https://report.mhis.link/bangka/preschool/cetak_raport_pts/cetak_preschool/<?php echo $sk['id_siswa'] . "/" . $th['tahun']; ?>" class="btn btn-success btn-sm" target="_blank"><i class="fa fa-print"></i> Midterm Report</a>
+                                                    <a href="<?php echo htmlspecialchars($app_path . '/cetak_raport_pts/cetak_preschool/' . $sk['id_siswa'] . '/' . $th['tahun'], ENT_QUOTES, 'UTF-8'); ?>" class="btn btn-success btn-sm" target="_blank"><i class="fa fa-print"></i> Midterm Report</a>
                                                 <?php } ?>
                                                 <?php if ($tglfinal <= $today) { ?>
-                                                    <a href="https://report.mhis.link/bangka/preschool/cetak_raport/cetak/<?php echo $sk['id_siswa'] . "/" . $th['tahun']; ?>" class="btn btn-success btn-sm" target="_blank"><i class="fa fa-print"></i> Final Report</a>
+                                                    <a href="<?php echo htmlspecialchars($app_path . '/cetak_raport/cetak/' . $sk['id_siswa'] . '/' . $th['tahun'], ENT_QUOTES, 'UTF-8'); ?>" class="btn btn-success btn-sm" target="_blank"><i class="fa fa-print"></i> Final Report</a>
 
-                                                <?php } ?>
-                                                <?php if (!empty($surveys_by_year[$th['id']])) { ?>
-                                                    <?php foreach ($surveys_by_year[$th['id']] as $survey) { ?>
-                                                        <?php if ($survey['completed']) { ?>
-                                                            <span class="label label-success"><?php echo htmlspecialchars($survey['report_type'], ENT_QUOTES, 'UTF-8'); ?> Survey Completed</span>
-                                                        <?php } else { ?>
-                                                            <a href="<?php echo htmlspecialchars($survey['url'], ENT_QUOTES, 'UTF-8'); ?>" class="btn btn-primary btn-sm">
-                                                                <i class="fa fa-check-square-o"></i>
-                                                                <?php echo htmlspecialchars($survey['report_type'], ENT_QUOTES, 'UTF-8'); ?> Survey
-                                                                <?php echo $survey['is_mandatory'] === 'Y' ? '(Required)' : '(Optional)'; ?>
-                                                            </a>
-                                                        <?php } ?>
-                                                    <?php } ?>
                                                 <?php } ?>
                                             <?php } ?>
                                         <?php } ?>

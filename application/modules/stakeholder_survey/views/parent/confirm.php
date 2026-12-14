@@ -114,6 +114,7 @@ $render_hidden = function ($name, $value) use (&$render_hidden, $escape) {
       <?php endforeach; ?>
 
       <form method="post" action="<?= base_url('stakeholder_survey/complete/' . (int) $survey['id']); ?>">
+        <input type="hidden" name="survey_version" value="<?= $escape($survey_version); ?>">
         <?php $render_hidden('answers', $answers); ?>
         <?php $render_hidden('matrix_answers', $matrix_answers); ?>
         <?php $render_hidden('comment_answers', $comment_answers); ?>
