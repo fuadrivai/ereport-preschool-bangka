@@ -170,7 +170,8 @@
 				</tr>
 			</tbody>
 	</table>
-	<br><br>
+	</page>
+	<page pageset="old">
 	<table>
 	    <tr>
 			<td colspan="9"style="width:350px;"><b>B. Dasar-dasar Literasi, Matematika, Sains, Teknologi, Rekayasa, dan Seni</b></td>

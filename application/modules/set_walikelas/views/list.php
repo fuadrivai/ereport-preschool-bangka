@@ -15,10 +15,11 @@
 
                 <table class="table table-hover table-striped" id="datatabel" style="width: 100%">
                     <thead>
-                        <td width="10%">No</td>
-                        <td width="20%">Nama Kelas</td>
-                        <td width="50%">Nama Guru</td>
-                        <td width="20%">Aksi</td>
+                        <th width="10%">No</th>
+                        <th width="20%">Nama Kelas</th>
+                        <th width="30%">Nama Guru</th>
+                        <th width="20%">Username Guru</th>
+                        <th width="20%">Aksi</th>
                     </thead>
 
                 </table>
@@ -47,7 +48,7 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="id_guru" class="col-sm-3 control-label">Kelas</label>
+                    <label for="id_guru" class="col-sm-3 control-label">Guru</label>
                     <div class="col-sm-9">
                         <?php echo form_dropdown('id_guru',$p_guru,'','class="form-control" required id="id_guru"'); ?>
                     </div>
