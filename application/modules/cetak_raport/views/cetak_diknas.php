@@ -139,13 +139,13 @@
         <td style="width:540px;padding: 10px 15px;text-align: justify;">
         <?php echo $midPart2; ?></td>
         </tr>
-        <? }else{ ?>
+        <?php } else { ?>
         <tr>
         <td style="width:90px;padding: 10px 5px;">Jati Diri</td>
         <td style="width:540px;padding: 10px 15px;text-align: justify;"><?php echo $ta_catatan_sek_final; ?><br><br>
         <?php echo $ta_catatan_fimo_final; ?></td>
         </tr>
-        <? } ?>
+        <?php } ?>
         
     
 </table>
@@ -173,45 +173,6 @@
         <td style="width:90px;padding: 10px 5px;">Dasar-dasar Literasi, Matematika, Sains, Teknologi, Rekayasa, dan Seni</td>
         
         <td style="width:540px;padding: 10px 15px;text-align: justify;"><?php echo $ta_catatan_bi_final; ?>
-        </td>
-    </tr>
-</table>
-<page backtop="10mm" backbottom="7mm" backleft="10mm" backright="10mm"
-	backimg="https://report.mhis.link/images/hanya_logo_op.png" backimgw="50%">
-    <page_footer> 
-       <table>
-    <tr>
-        <td style="width:50px"></td>
-        <td style="width:400px"><i><?php echo $det_siswa['nama']; ?></i></td>
-        <td style="width:550px"><i><?php echo strtoupper($wali_kelas['nmkelas']); ?></i></td>
-        <td style="width:80px"><i>[[page_cu]]</i></td>
-    </tr>
-    <tr>
-        <td style="width:50px;height:20px" colspan="3"></td>
-    </tr>
-</table>
-    </page_footer> 
-<table class="table">
-    <tr style="font-weight: bold;text-align: center;">
-        <td style="width:90px;padding: 10px 5px;">Aspect of Development</td>
-        <td style="padding: 10px 5px;">Progress</td>
-    </tr>
-    <tr>
-        <td style="width:90px;padding: 10px 5px;">Projek Penguatan Profil Pelajar Pancasila</td>
-        <td style="width:540px;padding: 10px 15px;text-align: justify;">
-        <?php
-			if (!empty($nama_projek)) {
-				$no = 1;
-				foreach ($nama_projek as $n_p) {
-				    $q_mapel = $this->db->query("SELECT catatan_final FROM t_catatan_projek
-                                        WHERE id_kelompok = '" . $n_p['p_singkat'] . "' AND ta = '" . $tasm . "' AND id_siswa= '" . $det_siswa['idsiswa'] . "'")->result_array();
-                                    foreach ($q_mapel as $i) {
-                                        echo $i['catatan_final'];
-                                        
-                                    }
-				}
-			}
-        ?>
         </td>
     </tr>
 </table>
