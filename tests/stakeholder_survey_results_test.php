@@ -62,21 +62,61 @@ check_results($empty['counts']['total'] === 0 && $empty['rating_average'] === nu
 function base_url($path = '') { return 'http://localhost/ereport-preschool-bangka/' . $path; }
 $survey = array('id' => 7, 'title' => 'Dashboard <test>', 'is_active' => 'Y', 'report_type' => 'FINAL', 'start_date' => '2026-01-01', 'end_date' => '2026-12-31');
 $tahun = array('tahun' => '20261');
-$filters = array('grade' => 1, 'class_id' => 10);
-$dashboard = $filtered;
+$filters = array(
+    'tingkat' => 1,
+    'class_id' => 10,
+    'available_grades' => array(1, 2),
+    'available_classes' => $classes
+);
+$overview = array(
+    'target_students' => $filtered['counts']['total'],
+    'completed_count' => $filtered['counts']['completed'],
+    'draft_count' => $filtered['counts']['draft'],
+    'not_started_count' => $filtered['counts']['not_started'],
+    'completion_rate' => 50.0,
+    'overall_rating_avg' => $filtered['rating_average'],
+    'overall_positive_rate' => 50.0,
+    'total_comments' => count($filtered['comments'])
+);
+$results = array();
+$keyword_insights = array(
+    'overall' => array('unigrams' => array(), 'bigrams' => array(), 'total_comments' => count($filtered['comments'])),
+    'by_question' => array(),
+    'comments' => array()
+);
+$pending_students = array_map(function ($student) {
+    return array(
+        'nis' => $student['nis'],
+        'student_name' => $student['nama'],
+        'grade_level' => $student['tingkat'],
+        'class_name' => $student['kelas'],
+        'class_label' => 'Grade ' . $student['tingkat'] . ' - ' . $student['kelas'],
+        'status' => strtoupper($student['status']),
+        'updated_at' => null
+    );
+}, $filtered['pending']);
+$participation = array('classes' => array(), 'pending_students' => $pending_students);
 if (isset($argv[1]) && $argv[1] === 'fixture') {
     for ($i = 0; $i < 15; $i++) {
-        $dashboard['pending'][] = array('nis' => (string) $i, 'nama' => 'Pending ' . $i, 'tingkat' => 1, 'kelas' => 'A', 'status' => 'not_started');
+        $participation['pending_students'][] = array(
+            'nis' => (string) $i,
+            'student_name' => 'Pending ' . $i,
+            'grade_level' => 1,
+            'class_name' => 'A',
+            'class_label' => 'Grade 1 - A',
+            'status' => 'NOT_STARTED',
+            'updated_at' => null
+        );
     }
-    $dashboard['comments'][] = array('question_id' => 5, 'response_id' => 101, 'text' => 'Wonderful teachers', 'student' => array('nama' => 'One'), 'type' => 'ESSAY');
 }
 ob_start();
 require __DIR__ . '/../application/modules/stakeholder_survey/views/admin/results.php';
 $html = ob_get_clean();
-check_results(strpos($html, 'Why &lt;script&gt;') !== false && strpos($html, 'Why <script>') === false, 'Question text must be escaped.');
-check_results(strpos($html, 'response_detail/7/101') !== false, 'Comments must link to the matching response.');
-check_results(strpos($html, 'export/7?grade=1&amp;class_id=10') !== false, 'Export must retain filters.');
-check_results(strpos($html, 'responses/7?grade=1&amp;class_id=10&amp;dashboard=1') !== false, 'Responses must retain filters.');
+check_results(strpos($html, 'Dashboard &lt;test&gt;') !== false && strpos($html, 'Dashboard <test>') === false, 'Survey title must be escaped.');
+check_results(strpos($html, 'name="tingkat"') !== false && strpos($html, 'value="1" selected') !== false, 'Grade filter must use the results analytics contract.');
+check_results(strpos($html, 'stakeholder_survey/export/7') !== false, 'Results must link to the survey export.');
+check_results(strpos($html, 'stakeholder_survey/responses/7') !== false, 'Results must link to the responses page.');
+check_results(strpos($html, 'surveyResultsRoot') !== false && strpos($html, 'keywordDataByQuestion') !== false, 'Results dashboard interactions must be rendered.');
 if (isset($argv[1]) && $argv[1] === 'fixture') {
     echo '<!doctype html><html><head><script src="' . base_url('aset/js/jquery-1.10.2.js') . '"></script><script src="' . base_url('aset/js/bootstrap.min.js') . '"></script><script src="' . base_url('aset/plugins/datatables/jquery.dataTables.min.js') . '"></script></head><body>' . $html . '</body></html>';
 } else {

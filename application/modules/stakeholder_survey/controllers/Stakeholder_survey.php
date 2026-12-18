@@ -810,23 +810,35 @@ class Stakeholder_survey extends CI_Controller
     public function results($survey_id)
     {
         $this->require_admin();
-        $survey = $this->db->where('id', (int) $survey_id)->get('stakeholder_surveys')->row_array();
+        $survey_id = (int) $survey_id;
+        $survey = $this->db->where('id', $survey_id)->get('stakeholder_surveys')->row_array();
         if (!$survey) {
             show_404();
             return;
         }
+
         $tahun = $this->db->where('id', (int) $survey['tahun_id'])->get('tahun')->row_array();
-        if (!$tahun) {
-            show_error('Survey academic year not found.', 500);
-            return;
-        }
-        $filters = $this->results_filters();
-        $this->load->model('stakeholder_survey/Survey_results_model', 'survey_results');
-        $this->d['dashboard'] = $this->survey_results->build($survey, $tahun, $filters['grade'], $filters['class_id']);
-        $this->d['filters'] = $filters;
+
+        $raw_tingkat = $this->input->get('tingkat');
+        $raw_class_id = $this->input->get('class_id');
+        $filter_tingkat = is_scalar($raw_tingkat) && ctype_digit((string) $raw_tingkat) && (int) $raw_tingkat > 0
+            ? (int) $raw_tingkat
+            : null;
+        $filter_class_id = is_scalar($raw_class_id) && ctype_digit((string) $raw_class_id) && (int) $raw_class_id > 0
+            ? (int) $raw_class_id
+            : null;
+
+        $analytics = $this->survey->get_results_analytics($survey, $tahun, $filter_tingkat, $filter_class_id);
+
+        $this->d['p'] = 'admin/results';
         $this->d['survey'] = $survey;
         $this->d['tahun'] = $tahun;
-        $this->d['p'] = 'admin/results';
+        $this->d['filters'] = $analytics['filters'];
+        $this->d['overview'] = $analytics['overview'];
+        $this->d['completed'] = $analytics['completed'];
+        $this->d['results'] = $analytics['results'];
+        $this->d['keyword_insights'] = $analytics['keyword_insights'];
+        $this->d['participation'] = $analytics['participation'];
         $this->load->view('template_utama', $this->d);
     }
 
