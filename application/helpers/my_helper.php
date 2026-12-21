@@ -150,6 +150,7 @@ function generate_menu($level, $is_wali = false)
 					';
 		$menu .= $is_wali == TRUE ? '<li class="devider"></li>
 		                            <li><a href="' . base_url() . 'pengumuman"><i class="pe-7s-bell"></i><p>Pengumuman</p></a></li>
+		                            <li><a href="' . base_url() . 'stakeholder_survey/homeroom"><i class="pe-7s-note2"></i><p>Stakeholder Survey</p></a></li>
 		                            <li><a href="' . base_url() . 'view_kelompok"><i class="pe-7s-date"></i><p>Projek P5</p></a></li>
 		                            <li><a href="' . base_url() . 'n_absensi"><i class="pe-7s-date"></i><p>Absensi</p></a></li>
 		                            <li><a href="' . base_url() . 'n_tb"><i class="pe-7s-id"></i><p>Tinggi & Berat</p></a></li>

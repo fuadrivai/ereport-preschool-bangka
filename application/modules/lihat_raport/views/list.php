@@ -48,12 +48,17 @@
                                             
                                             ?>
                                             <?php if ($_th == $sk['ta']) { ?>
-                                                <?php if ($tglmid <= $today) { ?>
+                                                <?php $midterm_hidden = !empty($survey_hidden[$th['tahun']]['MIDTERM']); ?>
+                                                <?php if ($tglmid <= $today && !$midterm_hidden) { ?>
                                                     <a href="<?php echo htmlspecialchars($app_path . '/cetak_raport_pts/cetak_preschool/' . $sk['id_siswa'] . '/' . $th['tahun'], ENT_QUOTES, 'UTF-8'); ?>" class="btn btn-success btn-sm" target="_blank"><i class="fa fa-print"></i> Midterm Report</a>
+                                                <?php } elseif ($tglmid <= $today && $midterm_hidden) { ?>
+                                                    <span class="label label-warning" style="display:inline-block; margin-right:4px; padding:6px 8px;"><i class="fa fa-lock"></i> Midterm Report (Stakeholder Survey belum diisi)</span>
                                                 <?php } ?>
-                                                <?php if ($tglfinal <= $today) { ?>
+                                                <?php $final_hidden = !empty($survey_hidden[$th['tahun']]['FINAL']); ?>
+                                                <?php if ($tglfinal <= $today && !$final_hidden) { ?>
                                                     <a href="<?php echo htmlspecialchars($app_path . '/cetak_raport/cetak/' . $sk['id_siswa'] . '/' . $th['tahun'], ENT_QUOTES, 'UTF-8'); ?>" class="btn btn-success btn-sm" target="_blank"><i class="fa fa-print"></i> Final Report</a>
-
+                                                <?php } elseif ($tglfinal <= $today && $final_hidden) { ?>
+                                                    <span class="label label-warning" style="display:inline-block; margin-right:4px; padding:6px 8px;"><i class="fa fa-lock"></i> Final Report (Stakeholder Survey belum diisi)</span>
                                                 <?php } ?>
                                             <?php } ?>
                                         <?php } ?>
